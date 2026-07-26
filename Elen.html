@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Elen — Haute Couture Digital Closet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Luxury Light Theme */
+            --bg-primary: #F8F6F0;
+            --bg-surface: #FFFFFF;
+            --bg-glass: rgba(255, 255, 255, 0.75);
+            --bg-subtle: #F0ECE1;
+            
+            --text-primary: #121212;
+            --text-secondary: #4A4A4A;
+            --text-muted: #828282;
+            
+            --border-color: rgba(200, 190, 175, 0.35);
+            --border-glow: rgba(197, 160, 89, 0.4);
+            --border-focus: #121212;
+            
+            --accent-gold: #C5A059;
+            --accent-gold-light: #F7F3EB;
+            --accent-purple: #9B51E0;
+            
+            --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 28px 60px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 22px 48px rgba(197, 160, 89, 0.18), 0 8px 20px rgba(0, 0, 0, 0.06);
+            
+            --radius-sm: 12px;
+            --radius-md: 22px;
+            --radius-lg: 36px;
+            --radius-full: 9999px;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-pop: all 0.5s cubic-bezier(0.34, 1.75, 0.64, 1);
+            
+            --font-serif: 'Cinzel', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --nav-height: 80px;
+        }
+
+        [data-theme="dark"] {
+            /* Luxury Dark Theme - Royal Purple Accents */
+            --bg-primary: #0A0A0C;
+            --bg-surface: #141418;
+            --bg-glass: rgba(20, 20, 24, 0.75);
+            --bg-subtle: #1D1D24;
+            
+            --text-primary: #F8F8FA;
+            --text-secondary: #A5A5B0;
+            --text-muted: #6E6E78;
+            
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(155, 81, 224, 0.45);
+            --border-focus: #F8F8FA;
+            
+            --accent-gold: #9B51E0; /* Dynamic Transition to Royal Purple */
+            --accent-gold-light: rgba(155, 81, 224, 0.12);
+            
+            --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.55);
+            --shadow-lg: 0 28px 60px rgba(0, 0, 0, 0.75);
+            --shadow-hover: 0 22px 48px rgba(155, 81, 224, 0.25), 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- Reset & Base --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            padding-bottom: calc(var(--nav-height) + 28px);
+            min-height: 100vh;
+            font-size: 16px;
+        }
+
+        /* Ambient Background Glow Effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -10vw;
+            right: -10vw;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--accent-gold-light) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.8;
+            transition: var(--transition-smooth);
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+            border: none;
+            outline: none;
+            background: none;
+        }
+
+        button {
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- Header & Brand --- */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-glass);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .brand-logo {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+            transition: var(--transition-pop);
+        }
+
+        .brand-logo:hover {
+            transform: translateY(-2px) scale(1.02);
+            text-shadow: 0 4px 16px var(--accent-gold-light);
+        }
+
+        .brand-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-top: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-view {
+            display: none;
+            animation: popSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .section-view.active {
+            display: block;
+        }
+
+        @keyframes popSlideUp {
+            from { opacity: 0; transform: translateY(24px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* --- Floating Glass Bottom Navigation --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 520px;
+            height: 68px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(30px) saturate(200%);
+            -webkit-backdrop-filter: blur(30px) saturate(200%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            transition: var(--transition-pop);
+            position: relative;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            fill: none;
+            transition: var(--transition-pop);
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+            transform: translateY(-4px);
+        }
+
+        .nav-item.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-item.active svg {
+            stroke: var(--accent-gold);
+            stroke-width: 2.2;
+            transform: scale(1.18);
+            filter: drop-shadow(0 4px 8px var(--accent-gold-light));
+        }
+
+        /* --- Interactive Pop Buttons & UI --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 26px;
+            border-radius: var(--radius-full);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: var(--transition-pop);
+            border: 1px solid transparent;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(0.97);
+        }
+
+        .btn-primary {
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-gold);
+            background-color: var(--bg-surface);
+        }
+
+        .btn-outline {
+            border-color: var(--border-color);
+            color: var(--text-primary);
+            background: var(--bg-glass);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .btn-icon {
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-pop);
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            transform: translateY(-4px) rotate(12deg) scale(1.08);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-icon:active {
+            transform: scale(0.92);
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-pop);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-glow);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 800;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .badge-gold { 
+            background: var(--accent-gold-light); 
+            color: var(--accent-gold); 
+            border: 1px solid var(--accent-gold); 
+        }
+
+        /* --- Section: Home --- */
+        .welcome-hero {
+            padding: 32px 0 24px 0;
+            text-align: center;
+        }
+
+        .welcome-hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-hero p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 28px 0 40px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: var(--transition-pop);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-card .val {
+            font-family: var(--font-serif);
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover .val {
+            color: var(--accent-gold);
+        }
+
+        .stat-card .lbl {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .section-header button {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 800;
+            transition: var(--transition-pop);
+        }
+
+        .section-header button:hover {
+            transform: translateX(4px);
+            text-shadow: 0 2px 10px var(--accent-gold-light);
+        }
+
+        /* Carousel Scroll Items */
+        .horizontal-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 8px 4px 20px 4px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        .horizontal-scroll::-webkit-scrollbar { display: none; }
+
+        .horizontal-scroll > * {
+            scroll-snap-align: start;
+            flex: 0 0 220px;
+        }
+
+        /* --- Section: Digital Closet --- */
+        .category-pills {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 4px 4px 16px 4px;
+            margin-bottom: 20px;
+            scrollbar-width: none;
+        }
+        .category-pills::-webkit-scrollbar { display: none; }
+
+        .pill {
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: var(--transition-pop);
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pill:hover {
+            transform: translateY(-3px) scale(1.05);
+            border-color: var(--accent-gold);
+            color: var(--text-primary);
+        }
+
+        .pill.active {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .closet-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 600px) {
+            .closet-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 24px;
+            }
+        }
+
+        .item-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition-pop);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .item-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-glow);
+        }
+
+        .item-img-wrap {
+            aspect-ratio: 3/4;
+            width: 100%;
+            background: var(--bg-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .item-card:hover .item-img-wrap img {
+            transform: scale(1.12);
+        }
+
+        .item-info {
+            padding: 14px;
+        }
+
+        .item-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-meta {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+        }
+
+        .item-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 6px;
+            opacity: 1;
+            transition: var(--transition-pop);
+            z-index: 2;
+        }
+
+        @media (min-width: 768px) {
+            .item-actions { opacity: 0; transform: translateY(-6px); }
+            .item-card:hover .item-actions { opacity: 1; transform: translateY(0); }
+        }
+
+        .action-btn-sm {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-pop);
+        }
+
+        .action-btn-sm:hover {
+            background: #FF3B30;
+            color: #FFFFFF;
+            border-color: #FF3B30;
+            transform: scale(1.15) rotate(8deg);
+        }
+
+        .action-btn-sm svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+        }
+
+        /* --- Section: Outfit Studio --- */
+        .studio-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 840px) {
+            .studio-layout {
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 32px;
+            }
+        }
+
+        .outfit-canvas {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            min-height: 440px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-pop);
+        }
+
+        .layer-slot {
+            width: 100%;
+            max-width: 360px;
+            min-height: 76px;
+            border: 1.5px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            gap: 14px;
+            background: var(--bg-primary);
+            position: relative;
+            transition: var(--transition-pop);
+            cursor: pointer;
+        }
+
+        .layer-slot:hover {
+            border-color: var(--accent-gold);
+            border-style: solid;
+            background: var(--bg-surface);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .layer-slot.has-item {
+            border-style: solid;
+            border-color: var(--border-color);
+            background: var(--bg-surface);
+        }
+
+        .layer-slot-img {
+            width: 54px;
+            height: 54px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-subtle);
+            object-fit: cover;
+            flex-shrink: 0;
+            transition: var(--transition-pop);
+        }
+
+        .layer-slot:hover .layer-slot-img {
+            transform: scale(1.08);
+        }
+
+        .layer-slot-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .layer-slot-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent-gold);
+            font-weight: 800;
+        }
+
+        .layer-slot-name {
+            font-size: 0.92rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .remove-layer-btn {
+            color: var(--text-muted);
+            padding: 8px;
+            font-size: 1.1rem;
+            transition: var(--transition-pop);
+        }
+        .remove-layer-btn:hover { color: #FF3B30; transform: scale(1.3) rotate(90deg); }
+
+        /* --- Section: Saved Looks (Flip Book) --- */
+        .flipbook-wrapper {
+            perspective: 1200px;
+            max-width: 400px;
+            margin: 16px auto 0 auto;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .flip-card {
+            width: 100%;
+            height: 500px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+            user-select: none;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .flip-card.flipped-next {
+            transform: rotateY(-180deg) translateX(-140px) scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flip-card.flipped-prev {
+            transform: rotateY(180deg) translateX(140px) scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flip-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .flip-card-title {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            line-height: 1.2;
+        }
+
+        .flip-card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .flip-card-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            background: var(--bg-subtle);
+            border-radius: var(--radius-sm);
+            transition: var(--transition-pop);
+        }
+
+        .flip-card-item:hover {
+            transform: translateX(4px);
+            background: var(--bg-primary);
+        }
+
+        .flip-card-item img {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+        }
+
+        .flip-card-item-text {
+            font-size: 0.85rem;
+        }
+
+        .flip-card-footer {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 4px;
+            color: var(--accent-gold);
+        }
+
+        .star-rating svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            cursor: pointer;
+            transition: var(--transition-pop);
+        }
+
+        .star-rating svg:hover {
+            transform: scale(1.35) rotate(12deg);
+        }
+
+        .star-rating svg.outline {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+        }
+
+        .flip-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        /* --- Wishlist Journal --- */
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .wish-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-pop);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .wish-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-glow);
+        }
+
+        .wish-img {
+            aspect-ratio: 4/3;
+            width: 100%;
+            background: var(--bg-subtle);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .wish-card:hover .wish-img {
+            transform: scale(1.08);
+        }
+
+        .wish-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .wish-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+        }
+
+        .wish-notes {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        /* --- Modals / Popups --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 520px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 28px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(30px) scale(0.94);
+            transition: var(--transition-pop);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.6rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            transition: var(--transition-pop);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold);
+            background: var(--bg-surface);
+            box-shadow: 0 0 0 4px var(--accent-gold-light);
+            transform: translateY(-2px);
+        }
+
+        .file-upload-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 28px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-pop);
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .file-upload-zone:hover {
+            border-color: var(--accent-gold);
+            background: var(--bg-surface);
+            transform: scale(1.02);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .file-upload-zone input[type="file"] {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-preview {
+            max-height: 160px;
+            margin: 0 auto 10px auto;
+            border-radius: var(--radius-sm);
+            display: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 520px) {
+            .container { padding: 20px 14px; }
+            .app-header { padding: 14px 16px; }
+            .brand-logo { font-size: 1.8rem; }
+            .brand-subtitle { font-size: 0.6rem; letter-spacing: 0.3em; }
+            .welcome-hero h1 { font-size: 2.2rem; }
+            .welcome-hero p { font-size: 0.92rem; }
+            .section-header h2 { font-size: 1.5rem; }
+            .horizontal-scroll > * { flex: 0 0 180px; }
+            .flipbook-wrapper { min-height: 460px; }
+            .flip-card { height: 460px; padding: 18px; }
+            .card { padding: 18px; }
+            .modal { padding: 20px; }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 52px;
+            height: 52px;
+            stroke: var(--accent-gold);
+            margin-bottom: 14px;
+            stroke-width: 1.2;
+            transition: var(--transition-pop);
+        }
+
+        .empty-state:hover svg {
+            transform: scale(1.2) rotate(8deg);
+        }
+
+        .empty-state p {
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        /* --- Utilities --- */
+        .d-flex { display: flex; }
+        .align-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-8 { gap: 8px; }
+        .gap-12 { gap: 12px; }
+        .mt-16 { margin-top: 16px; }
+        .mt-24 { margin-top: 24px; }
+        .text-center { text-align: center; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <a href="#" class="brand-logo" onclick="navTo('home'); return false;">
+            Elen
+            <span class="brand-subtitle">Haute Closet</span>
+        </a>
+        <button class="btn-icon" id="theme-toggle" aria-label="Toggle Theme" onclick="toggleTheme()">
+            <svg id="theme-icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="theme-icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- 1. HOME / DASHBOARD VIEW -->
+        <section id="view-home" class="section-view active">
+            <div class="welcome-hero">
+                <h1 class="font-serif">Curated Elegance</h1>
+                <p>Welcome to your digital style sanctuary. Organize your collection, craft timeless ensembles, and refine your fashion identity.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="val" id="stat-clothes">0</div>
+                    <div class="lbl">Pieces</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="stat-outfits">0</div>
+                    <div class="lbl">Looks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="stat-favs">0</div>
+                    <div class="lbl">Signature</div>
+                </div>
+            </div>
+
+            <!-- Favorite Outfits Carousel -->
+            <div class="section-header">
+                <h2>Signature Looks</h2>
+                <button onclick="navTo('looks')">View All</button>
+            </div>
+            <div id="home-fav-carousel" class="horizontal-scroll">
+                <!-- Filled dynamically -->
+            </div>
+
+            <!-- Recent Clothes -->
+            <div class="section-header mt-24">
+                <h2>Recent Additions</h2>
+                <button onclick="navTo('closet')">View Closet</button>
+            </div>
+            <div id="home-recent-closet" class="horizontal-scroll">
+                <!-- Filled dynamically -->
+            </div>
+        </section>
+
+
+        <!-- 2. DIGITAL CLOSET VIEW -->
+        <section id="view-closet" class="section-view">
+            <div class="section-header">
+                <h2>Digital Closet</h2>
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Piece
+                </button>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="category-pills" id="closet-filter-pills">
+                <button class="pill active" onclick="filterCloset('All')">All</button>
+                <button class="pill" onclick="filterCloset('Headwear')">Headwear</button>
+                <button class="pill" onclick="filterCloset('Tops')">Tops</button>
+                <button class="pill" onclick="filterCloset('Outerwear')">Outerwear</button>
+                <button class="pill" onclick="filterCloset('Bottoms')">Bottoms</button>
+                <button class="pill" onclick="filterCloset('Dresses')">Dresses</button>
+                <button class="pill" onclick="filterCloset('Shoes')">Shoes</button>
+                <button class="pill" onclick="filterCloset('Accessories')">Accessories</button>
+            </div>
+
+            <!-- Closet Grid -->
+            <div class="closet-grid" id="closet-grid">
+                <!-- Injected dynamically -->
+            </div>
+        </section>
+
+
+        <!-- 3. OUTFIT STUDIO VIEW -->
+        <section id="view-studio" class="section-view">
+            <div class="section-header">
+                <h2>Outfit Studio</h2>
+                <button class="btn btn-secondary" onclick="clearStudioCanvas()">Clear Canvas</button>
+            </div>
+
+            <div class="studio-layout">
+                <!-- Interactive Canvas -->
+                <div class="outfit-canvas" id="studio-canvas">
+                    <!-- Layer Slots Rendered Here -->
+                </div>
+
+                <!-- Styling Controls Panel -->
+                <div class="card d-flex" style="flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 class="font-serif" style="font-size: 1.6rem; margin-bottom: 12px;">Styling Controls</h3>
+                        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 22px; font-weight: 300;">
+                            Assemble your ensemble layer by layer. Combine jackets, tops, bottoms, and accessories with complete freedom.
+                        </p>
+
+                        <div class="form-group">
+                            <label>Ensemble Name</label>
+                            <input type="text" id="outfit-name-input" class="form-control" placeholder="e.g., Midnight Gala Outfit">
+                        </div>
+
+                        <div style="display: flex; gap: 10px; margin-bottom: 22px;">
+                            <button class="btn btn-outline" style="flex: 1; font-size: 0.78rem;" onclick="generateOutfitName()">
+                                Auto-Name
+                            </button>
+                            <button class="btn btn-outline" style="flex: 1; font-size: 0.78rem;" onclick="addLayerSlot()">
+                                + Add Layer
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; font-size: 0.9rem;" onclick="saveCurrentOutfit()">
+                        Save Ensemble
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. SAVED LOOKS (FLIPBOOK) VIEW -->
+        <section id="view-looks" class="section-view">
+            <div class="section-header">
+                <h2>Saved Looks</h2>
+                <div class="d-flex gap-8">
+                    <span class="badge badge-gold" id="flip-index-indicator">0 / 0</span>
+                </div>
+            </div>
+
+            <div class="flipbook-wrapper" id="flipbook-container">
+                <!-- Flip cards rendered dynamically -->
+            </div>
+
+            <div class="flip-controls">
+                <button class="btn btn-outline btn-icon" onclick="flipPrev()" aria-label="Previous Outfit">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="btn btn-primary btn-icon" style="width:52px; height:52px;" onclick="toggleFavoriteCurrentFlip()">
+                    <svg id="flip-fav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="btn btn-outline btn-icon" onclick="flipNext()" aria-label="Next Outfit">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- 5. WISHLIST VIEW -->
+        <section id="view-wishlist" class="section-view">
+            <div class="section-header">
+                <h2>Fashion Journal</h2>
+                <button class="btn btn-primary" onclick="openWishlistModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Inspiration
+                </button>
+            </div>
+
+            <div class="wishlist-grid" id="wishlist-grid">
+                <!-- Wishlist cards populated dynamically -->
+            </div>
+        </section>
+
+
+        <!-- 6. PROFILE / STATS VIEW -->
+        <section id="view-profile" class="section-view">
+            <div class="section-header">
+                <h2>Fashion Analytics</h2>
+            </div>
+
+            <div class="card mt-16">
+                <h3 class="font-serif" style="font-size: 1.5rem; margin-bottom: 18px;">Wardrobe Overview</h3>
+                <div id="stats-detail-list" style="display: flex; flex-direction: column; gap: 14px; font-size: 0.95rem;">
+                    <!-- Inserted via JS -->
+                </div>
+            </div>
+
+            <div class="card mt-24">
+                <h3 class="font-serif" style="font-size: 1.5rem; margin-bottom: 16px;">App Settings</h3>
+                <div class="d-flex justify-between align-center" style="padding: 12px 0;">
+                    <span>Theme Preference</span>
+                    <button class="btn btn-secondary" onclick="toggleTheme()">Toggle Dark / Light</button>
+                </div>
+                <div class="d-flex justify-between align-center" style="padding: 12px 0; border-top: 1px solid var(--border-color);">
+                    <span>Reset Personal Collection</span>
+                    <button class="btn btn-outline" style="color: #FF3B30; border-color: #FF3B30;" onclick="resetAllData()">Clear All Data</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FLOATING NAVIGATION BAR -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" id="nav-home" onclick="navTo('home'); return false;">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Home
+        </a>
+        <a href="#" class="nav-item" id="nav-closet" onclick="navTo('closet'); return false;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            Closet
+        </a>
+        <a href="#" class="nav-item" id="nav-studio" onclick="navTo('studio'); return false;">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            Studio
+        </a>
+        <a href="#" class="nav-item" id="nav-looks" onclick="navTo('looks'); return false;">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+            Looks
+        </a>
+        <a href="#" class="nav-item" id="nav-wishlist" onclick="navTo('wishlist'); return false;">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Journal
+        </a>
+    </nav>
+
+
+    <!-- MODAL: ADD CLOTHING ITEM -->
+    <div class="modal-overlay" id="modal-add-clothing">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="font-serif">Add to Closet</h3>
+                <button class="btn-icon" onclick="closeModal('modal-add-clothing')">✕</button>
+            </div>
+            <form id="form-add-clothing" onsubmit="handleAddClothing(event)">
+                <div class="form-group">
+                    <label>Upload Garment Photo</label>
+                    <div class="file-upload-zone" id="zone-clothing-file">
+                        <img id="preview-clothing-img" class="upload-preview" alt="Preview">
+                        <div id="text-clothing-upload">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="1.6" style="margin: 0 auto 8px auto;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <p style="font-size: 0.88rem; color: var(--text-secondary);">Select image from your device</p>
+                        </div>
+                        <input type="file" id="input-clothing-file" accept="image/*" required onchange="handleFileSelect(event, 'preview-clothing-img', 'text-clothing-upload')">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Piece Name</label>
+                    <input type="text" id="input-clothing-name" class="form-control" placeholder="e.g., Cashmere Sweater" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="input-clothing-category" class="form-control" required>
+                        <option value="Headwear">Headwear</option>
+                        <option value="Tops" selected>Tops</option>
+                        <option value="Outerwear">Outerwear / Layer</option>
+                        <option value="Bottoms">Bottoms</option>
+                        <option value="Dresses">Dresses</option>
+                        <option value="Shoes">Shoes</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes / Details</label>
+                    <input type="text" id="input-clothing-notes" class="form-control" placeholder="e.g., Black silk, tailored fit">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 14px;">Add Piece</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- MODAL: SELECT ITEM FOR STUDIO SLOT -->
+    <div class="modal-overlay" id="modal-select-item">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="font-serif" id="modal-select-title">Select Piece</h3>
+                <button class="btn-icon" onclick="closeModal('modal-select-item')">✕</button>
+            </div>
+            <div id="modal-select-grid" class="closet-grid">
+                <!-- Selectable options injected here -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL: ADD WISHLIST ITEM -->
+    <div class="modal-overlay" id="modal-add-wishlist">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="font-serif">Add Inspiration</h3>
+                <button class="btn-icon" onclick="closeModal('modal-add-wishlist')">✕</button>
+            </div>
+            <form id="form-add-wishlist" onsubmit="handleAddWishlist(event)">
+                <div class="form-group">
+                    <label>Upload Mood Photo</label>
+                    <div class="file-upload-zone">
+                        <img id="preview-wishlist-img" class="upload-preview" alt="Preview">
+                        <div id="text-wishlist-upload">
+                            <p style="font-size: 0.88rem; color: var(--text-secondary);">Select image from your device</p>
+                        </div>
+                        <input type="file" id="input-wishlist-file" accept="image/*" required onchange="handleFileSelect(event, 'preview-wishlist-img', 'text-wishlist-upload')">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="input-wishlist-title" class="form-control" placeholder="e.g., Double-Breasted Blazer" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Journal Notes</label>
+                    <textarea id="input-wishlist-notes" class="form-control" rows="3" placeholder="Styling ideas or purchase plans..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 14px;">Save Note</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const STORAGE_KEY = 'elen_wardrobe_luxury_v3';
+
+        let appState = {
+            theme: 'light',
+            clothes: [],
+            outfits: [],
+            wishlist: [],
+            activeFilter: 'All'
+        };
+
+        let currentStudioLayers = [
+            { id: 'headwear', label: 'Headwear', category: 'Headwear', itemId: null },
+            { id: 'top', label: 'Top', category: 'Tops', itemId: null },
+            { id: 'layer', label: 'Outerwear / Layer', category: 'Outerwear', itemId: null },
+            { id: 'bottom', label: 'Bottom', category: 'Bottoms', itemId: null },
+            { id: 'shoes', label: 'Shoes', category: 'Shoes', itemId: null },
+            { id: 'acc', label: 'Accessories', category: 'Accessories', itemId: null }
+        ];
+
+        let activeSelectingSlotIndex = null;
+        let currentFlipIndex = 0;
+
+        const stylePrefixes = ['Haute', 'Minimalist', 'Monochrome', 'Chic', 'Classic', 'Sartorial', 'Velvet', 'Ethereal', 'Silken'];
+        const styleSuffixes = ['Attire', 'Silhouette', 'Ensemble', 'Edit', 'Aesthetic', 'Vibe', 'Look'];
+
+        /* --- INITIALIZATION --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            applyTheme();
+            renderAllViews();
+            setupTouchEvents();
+        });
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Storage limit reached", e);
+                alert("Storage limit warning: Consider using smaller image sizes.");
+            }
+        }
+
+        function loadState() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            if (data) {
+                try {
+                    appState = JSON.parse(data);
+                } catch (e) {
+                    console.error("Error parsing stored data", e);
+                }
+            }
+        }
+
+        function resetAllData() {
+            if (confirm("Reset all fashion items, saved looks, and journal entries?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            }
+        }
+
+        /* --- THEME TOGGLE --- */
+        function toggleTheme() {
+            appState.theme = appState.theme === 'light' ? 'dark' : 'light';
+            applyTheme();
+            saveState();
+        }
+
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', appState.theme);
+            const sun = document.getElementById('theme-icon-sun');
+            const moon = document.getElementById('theme-icon-moon');
+            if (appState.theme === 'dark') {
+                sun.style.display = 'none';
+                moon.style.display = 'block';
+            } else {
+                sun.style.display = 'block';
+                moon.style.display = 'none';
+            }
+        }
+
+        /* --- NAVIGATION --- */
+        function navTo(viewId) {
+            document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+            const targetView = document.getElementById(`view-${viewId}`);
+            const targetNav = document.getElementById(`nav-${viewId}`);
+
+            if (targetView) targetView.classList.add('active');
+            if (targetNav) targetNav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewId === 'home') renderHomeView();
+            if (viewId === 'studio') renderStudioCanvas();
+            if (viewId === 'looks') renderFlipBook();
+            if (viewId === 'profile') renderAnalytics();
+        }
+
+        /* --- RENDERING VIEWS --- */
+        function renderAllViews() {
+            renderHomeView();
+            renderClosetView();
+            renderStudioCanvas();
+            renderFlipBook();
+            renderWishlistView();
+            renderAnalytics();
+        }
+
+        /* 1. HOME VIEW */
+        function renderHomeView() {
+            document.getElementById('stat-clothes').innerText = appState.clothes.length;
+            document.getElementById('stat-outfits').innerText = appState.outfits.length;
+            document.getElementById('stat-favs').innerText = appState.outfits.filter(o => o.favorite).length;
+
+            const favCarousel = document.getElementById('home-fav-carousel');
+            const favs = appState.outfits.filter(o => o.favorite);
+            if (favs.length === 0) {
+                favCarousel.innerHTML = `<p style="font-size:0.9rem; color:var(--text-muted); padding:12px; font-weight:300;">No signature looks marked yet.</p>`;
+            } else {
+                favCarousel.innerHTML = favs.map(outfit => `
+                    <div class="card" style="padding:18px; cursor:pointer;" onclick="navTo('looks')">
+                        <div style="font-family:var(--font-serif); font-size:1.25rem; margin-bottom:8px;">${escapeHtml(outfit.name)}</div>
+                        <span class="badge badge-gold">${outfit.items.length} Layers</span>
+                    </div>
+                `).join('');
+            }
+
+            const recentCloset = document.getElementById('home-recent-closet');
+            const recents = [...appState.clothes].reverse().slice(0, 5);
+            if (recents.length === 0) {
+                recentCloset.innerHTML = `<p style="font-size:0.9rem; color:var(--text-muted); padding:12px; font-weight:300;">Your closet is currently empty.</p>`;
+            } else {
+                recentCloset.innerHTML = recents.map(item => `
+                    <div class="item-card" style="flex: 0 0 150px;">
+                        <div class="item-img-wrap">
+                            <img src="${item.image}" alt="${escapeHtml(item.name)}">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-title">${escapeHtml(item.name)}</div>
+                            <div class="item-meta"><span>${item.category}</span></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        /* 2. DIGITAL CLOSET VIEW */
+        function filterCloset(category) {
+            appState.activeFilter = category;
+            document.querySelectorAll('#closet-filter-pills .pill').forEach(pill => {
+                pill.classList.toggle('active', pill.innerText === category);
+            });
+            renderClosetView();
+        }
+
+        function renderClosetView() {
+            const grid = document.getElementById('closet-grid');
+            const items = appState.activeFilter === 'All' 
+                ? appState.clothes 
+                : appState.clothes.filter(c => c.category === appState.activeFilter);
+
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        <p>No garments in category "${appState.activeFilter}".</p>
+                        <button class="btn btn-outline" onclick="openAddModal()">Add Piece</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => `
+                <div class="item-card">
+                    <div class="item-img-wrap">
+                        <img src="${item.image}" alt="${escapeHtml(item.name)}">
+                        <div class="item-actions">
+                            <button class="action-btn-sm" onclick="deleteClothing('${item.id}', event)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="item-info">
+                        <div class="item-title">${escapeHtml(item.name)}</div>
+                        <div class="item-meta">
+                            <span>${item.category}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* 3. OUTFIT STUDIO VIEW */
+        function renderStudioCanvas() {
+            const canvas = document.getElementById('studio-canvas');
+            canvas.innerHTML = currentStudioLayers.map((layer, index) => {
+                const item = layer.itemId ? appState.clothes.find(c => c.id === layer.itemId) : null;
+                
+                if (item) {
+                    return `
+                        <div class="layer-slot has-item">
+                            <img src="${item.image}" class="layer-slot-img" alt="${escapeHtml(item.name)}">
+                            <div class="layer-slot-info">
+                                <div class="layer-slot-label">${escapeHtml(layer.label)}</div>
+                                <div class="layer-slot-name">${escapeHtml(item.name)}</div>
+                            </div>
+                            <button class="remove-layer-btn" onclick="clearSlotItem(${index})">✕</button>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="layer-slot" onclick="openSelectModal(${index})">
+                            <div class="layer-slot-img" style="display:flex;align-items:center;justify-content:center;color:var(--accent-gold); font-size:1.4rem;">+</div>
+                            <div class="layer-slot-info">
+                                <div class="layer-slot-label">${escapeHtml(layer.label)}</div>
+                                <div class="layer-slot-name" style="color:var(--text-muted); font-weight:300;">Tap to select piece</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function openSelectModal(slotIndex) {
+            activeSelectingSlotIndex = slotIndex;
+            const slot = currentStudioLayers[slotIndex];
+            document.getElementById('modal-select-title').innerText = `Select ${slot.label}`;
+            
+            const grid = document.getElementById('modal-select-grid');
+            const filtered = appState.clothes.filter(c => c.category === slot.category || slot.category === 'Any');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <p>No pieces available for ${slot.label}.</p>
+                        <button class="btn btn-outline" onclick="closeModal('modal-select-item'); navTo('closet');">Go to Closet</button>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = filtered.map(item => `
+                    <div class="item-card" onclick="selectItemForSlot('${item.id}')">
+                        <div class="item-img-wrap">
+                            <img src="${item.image}" alt="${escapeHtml(item.name)}">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-title">${escapeHtml(item.name)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            openModal('modal-select-item');
+        }
+
+        function selectItemForSlot(itemId) {
+            if (activeSelectingSlotIndex !== null) {
+                currentStudioLayers[activeSelectingSlotIndex].itemId = itemId;
+                closeModal('modal-select-item');
+                renderStudioCanvas();
+            }
+        }
+
+        function clearSlotItem(index) {
+            currentStudioLayers[index].itemId = null;
+            renderStudioCanvas();
+        }
+
+        function addLayerSlot() {
+            const customCount = currentStudioLayers.filter(l => l.label.startsWith('Extra Layer')).length + 1;
+            currentStudioLayers.push({
+                id: `layer-${Date.now()}`,
+                label: `Extra Layer ${customCount}`,
+                category: 'Any',
+                itemId: null
+            });
+            renderStudioCanvas();
+        }
+
+        function clearStudioCanvas() {
+            currentStudioLayers.forEach(l => l.itemId = null);
+            document.getElementById('outfit-name-input').value = '';
+            renderStudioCanvas();
+        }
+
+        function generateOutfitName() {
+            const p = stylePrefixes[Math.floor(Math.random() * stylePrefixes.length)];
+            const s = styleSuffixes[Math.floor(Math.random() * styleSuffixes.length)];
+            document.getElementById('outfit-name-input').value = `${p} ${s}`;
+        }
+
+        function saveCurrentOutfit() {
+            const nameInput = document.getElementById('outfit-name-input').value.trim();
+            const name = nameInput || `Look #${appState.outfits.length + 1}`;
+            
+            const selectedItems = currentStudioLayers
+                .filter(l => l.itemId !== null)
+                .map(l => ({ slotLabel: l.label, itemId: l.itemId }));
+
+            if (selectedItems.length === 0) {
+                alert("Please add at least one piece to save an ensemble.");
+                return;
+            }
+
+            const newOutfit = {
+                id: 'outfit_' + Date.now(),
+                name: name,
+                items: selectedItems,
+                rating: 0,
+                favorite: false,
+                createdAt: new Date().toISOString()
+            };
+
+            appState.outfits.unshift(newOutfit);
+            saveState();
+            clearStudioCanvas();
+            navTo('looks');
+        }
+
+        /* 4. SAVED LOOKS (FLIP BOOK) */
+        function renderFlipBook() {
+            const container = document.getElementById('flipbook-container');
+            const indicator = document.getElementById('flip-index-indicator');
+
+            if (appState.outfits.length === 0) {
+                indicator.innerText = "0 / 0";
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                        <p>No saved looks in your portfolio.</p>
+                        <button class="btn btn-outline" onclick="navTo('studio')">Open Studio</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentFlipIndex >= appState.outfits.length) currentFlipIndex = 0;
+            if (currentFlipIndex < 0) currentFlipIndex = appState.outfits.length - 1;
+
+            indicator.innerText = `${currentFlipIndex + 1} / ${appState.outfits.length}`;
+
+            const outfit = appState.outfits[currentFlipIndex];
+            const isFav = outfit.favorite;
+            
+            const favBtnIcon = document.getElementById('flip-fav-icon');
+            if (favBtnIcon) {
+                favBtnIcon.style.fill = isFav ? 'currentColor' : 'none';
+            }
+
+            container.innerHTML = `
+                <div class="flip-card" id="active-flip-card">
+                    <div class="flip-card-header">
+                        <div class="flip-card-title">${escapeHtml(outfit.name)}</div>
+                        <button class="remove-layer-btn" onclick="deleteOutfit('${outfit.id}')">✕</button>
+                    </div>
+                    <div class="flip-card-body">
+                        ${outfit.items.map(layer => {
+                            const item = appState.clothes.find(c => c.id === layer.itemId);
+                            if (!item) return '';
+                            return `
+                                <div class="flip-card-item">
+                                    <img src="${item.image}" alt="${escapeHtml(item.name)}">
+                                    <div class="flip-card-item-text">
+                                        <div style="font-size:0.68rem; color:var(--accent-gold); text-transform:uppercase; font-weight:800;">${escapeHtml(layer.slotLabel)}</div>
+                                        <div style="font-weight:600;">${escapeHtml(item.name)}</div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="flip-card-footer">
+                        <div class="star-rating">
+                            ${[1,2,3,4,5].map(star => `
+                                <svg class="${star <= (outfit.rating || 0) ? '' : 'outline'}" viewBox="0 0 24 24" onclick="rateOutfit('${outfit.id}', ${star})">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            `).join('')}
+                        </div>
+                        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:300;">${new Date(outfit.createdAt).toLocaleDateString()}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function flipNext() {
+            if (appState.outfits.length <= 1) return;
+            const card = document.getElementById('active-flip-card');
+            if (card) {
+                card.classList.add('flipped-next');
+                setTimeout(() => {
+                    currentFlipIndex = (currentFlipIndex + 1) % appState.outfits.length;
+                    renderFlipBook();
+                }, 300);
+            }
+        }
+
+        function flipPrev() {
+            if (appState.outfits.length <= 1) return;
+            const card = document.getElementById('active-flip-card');
+            if (card) {
+                card.classList.add('flipped-prev');
+                setTimeout(() => {
+                    currentFlipIndex = (currentFlipIndex - 1 + appState.outfits.length) % appState.outfits.length;
+                    renderFlipBook();
+                }, 300);
+            }
+        }
+
+        /* Swipe gesture support for mobile flip animation */
+        function setupTouchEvents() {
+            let touchstartX = 0;
+            let touchendX = 0;
+            const container = document.getElementById('flipbook-container');
+
+            container.addEventListener('touchstart', e => {
+                touchstartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            container.addEventListener('touchend', e => {
+                touchendX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+
+            function handleSwipe() {
+                if (touchendX < touchstartX - 50) flipNext();
+                if (touchendX > touchstartX + 50) flipPrev();
+            }
+        }
+
+        function toggleFavoriteCurrentFlip() {
+            if (appState.outfits.length === 0) return;
+            const outfit = appState.outfits[currentFlipIndex];
+            outfit.favorite = !outfit.favorite;
+            saveState();
+            renderFlipBook();
+        }
+
+        function rateOutfit(outfitId, rating) {
+            const outfit = appState.outfits.find(o => o.id === outfitId);
+            if (outfit) {
+                outfit.rating = rating;
+                saveState();
+                renderFlipBook();
+            }
+        }
+
+        function deleteOutfit(outfitId) {
+            if (confirm("Remove this ensemble from saved looks?")) {
+                appState.outfits = appState.outfits.filter(o => o.id !== outfitId);
+                saveState();
+                renderFlipBook();
+            }
+        }
+
+        /* 5. WISHLIST VIEW */
+        function renderWishlistView() {
+            const grid = document.getElementById('wishlist-grid');
+            if (appState.wishlist.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <p>Your mood board is currently empty.</p>
+                        <button class="btn btn-outline" onclick="openWishlistModal()">Add Entry</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = appState.wishlist.map(item => `
+                <div class="wish-card">
+                    <img src="${item.image}" class="wish-img" alt="${escapeHtml(item.title)}">
+                    <div class="wish-content">
+                        <div class="d-flex justify-between align-center">
+                            <div class="wish-title">${escapeHtml(item.title)}</div>
+                            <button class="remove-layer-btn" onclick="deleteWishlistItem('${item.id}')">✕</button>
+                        </div>
+                        <div class="wish-notes">${escapeHtml(item.notes || 'No extra notes.')}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleAddWishlist(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('input-wishlist-file');
+            const title = document.getElementById('input-wishlist-title').value.trim();
+            const notes = document.getElementById('input-wishlist-notes').value.trim();
+
+            if (!fileInput.files[0]) return;
+
+            fileToDataUrl(fileInput.files[0], (base64) => {
+                const newItem = {
+                    id: 'wish_' + Date.now(),
+                    title: title,
+                    notes: notes,
+                    image: base64
+                };
+                appState.wishlist.unshift(newItem);
+                saveState();
+                closeModal('modal-add-wishlist');
+                document.getElementById('form-add-wishlist').reset();
+                document.getElementById('preview-wishlist-img').style.display = 'none';
+                document.getElementById('text-wishlist-upload').style.display = 'block';
+                renderWishlistView();
+            });
+        }
+
+        function deleteWishlistItem(id) {
+            appState.wishlist = appState.wishlist.filter(w => w.id !== id);
+            saveState();
+            renderWishlistView();
+        }
+
+        /* 6. ANALYTICS / PROFILE VIEW */
+        function renderAnalytics() {
+            const container = document.getElementById('stats-detail-list');
+            
+            let topRated = 'None';
+            let topOutfit = appState.outfits.reduce((max, o) => (o.rating > (max?.rating || 0)) ? o : max, null);
+            if (topOutfit && topOutfit.rating > 0) topRated = `${topOutfit.name} (${topOutfit.rating} ★)`;
+
+            const categories = {};
+            appState.clothes.forEach(c => categories[c.category] = (categories[c.category] || 0) + 1);
+
+            container.innerHTML = `
+                <div class="d-flex justify-between align-center">
+                    <span style="color:var(--text-secondary);">Top Rated Ensemble</span>
+                    <span style="font-weight:700; color:var(--accent-gold);">${escapeHtml(topRated)}</span>
+                </div>
+                <div class="d-flex justify-between align-center">
+                    <span style="color:var(--text-secondary);">Journal Entries</span>
+                    <span style="font-weight:700;">${appState.wishlist.length}</span>
+                </div>
+                <div style="border-top:1px solid var(--border-color); padding-top:14px; margin-top:10px;">
+                    <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:12px; font-weight:800;">Garment Categorization</div>
+                    ${Object.keys(categories).length === 0 ? '<span style="color:var(--text-muted); font-weight:300;">No garments logged yet.</span>' : ''}
+                    ${Object.entries(categories).map(([cat, count]) => `
+                        <div class="d-flex justify-between" style="margin-bottom:8px;">
+                            <span>${cat}</span>
+                            <span style="font-weight:700;">${count}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        /* --- ADD CLOTHING HANDLER --- */
+        function handleAddClothing(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('input-clothing-file');
+            const name = document.getElementById('input-clothing-name').value.trim();
+            const category = document.getElementById('input-clothing-category').value;
+            const notes = document.getElementById('input-clothing-notes').value.trim();
+
+            if (!fileInput.files[0]) return;
+
+            fileToDataUrl(fileInput.files[0], (base64) => {
+                const newItem = {
+                    id: 'item_' + Date.now(),
+                    name: name,
+                    category: category,
+                    notes: notes,
+                    image: base64,
+                    createdAt: new Date().toISOString()
+                };
+
+                appState.clothes.unshift(newItem);
+                saveState();
+                closeModal('modal-add-clothing');
+                document.getElementById('form-add-clothing').reset();
+                document.getElementById('preview-clothing-img').style.display = 'none';
+                document.getElementById('text-clothing-upload').style.display = 'block';
+                renderAllViews();
+            });
+        }
+
+        function deleteClothing(itemId, e) {
+            e.stopPropagation();
+            if (confirm("Remove this item from your wardrobe?")) {
+                appState.clothes = appState.clothes.filter(c => c.id !== itemId);
+                currentStudioLayers.forEach(l => { if (l.itemId === itemId) l.itemId = null; });
+                saveState();
+                renderAllViews();
+            }
+        }
+
+        /* --- FILE UPLOAD HELPERS --- */
+        function handleFileSelect(event, previewId, textId) {
+            const file = event.target.files[0];
+            if (file) {
+                fileToDataUrl(file, (base64) => {
+                    const img = document.getElementById(previewId);
+                    img.src = base64;
+                    img.style.display = 'block';
+                    document.getElementById(textId).style.display = 'none';
+                });
+            }
+        }
+
+        function fileToDataUrl(file, callback) {
+            const reader = new FileReader();
+            reader.onload = (e) => callback(e.target.result);
+            reader.readAsDataURL(file);
+        }
+
+        /* --- MODAL CONTROLS --- */
+        function openAddModal() { openModal('modal-add-clothing'); }
+        function openWishlistModal() { openModal('modal-add-wishlist'); }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+            })[m]);
+        }
+    </script>
+</body>
+</html>
